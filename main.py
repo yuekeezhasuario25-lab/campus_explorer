@@ -20,18 +20,20 @@ while True:
     choice = input("Please choose a number: ")
     match choice:
         case "1": 
-            print("Please enter the name you want to search: ")
-            filter_users()
-        case "2": 
-            print("Please enter the city you want to search: ")
+            users = input("Please enter the name you want to search: ")
+            filter_users(users, search_text=search)
+        case "2":
+            users = input("Please enter the city you want to search: ")
+            filter_users(users, city=search)
         case "0":
             print("Thank you for using Campus Information Finder!")
+            break
         case _:
             print("Invalid choice.")
 
     if __name__ == "__main__":
         display_menu()
 
-search_user
-filtered_users = filter_users(normalized_users, search_text="", city="")
-save_json(filtered_users, path="output/results.json")
+# search_user
+# filtered_users = filter_users(normalized_users, search_text="", city="")
+# save_json(filtered_users, path="output/results.json")
