@@ -15,6 +15,7 @@ and optionally exports the results to a JSON file.
 - Unit tested with `pytest`
 
 ## Project Structure
+'''
 campus_explorer/
 ├── main.py          # Entry point: menu loop, display, export
 ├── api_client.py    # Fetches raw user records from the API
@@ -22,6 +23,7 @@ campus_explorer/
 ├── storage.py        # Saves results to a JSON file
 ├── requirements.txt
 └── README.md
+'''
 
 
 ## Requirements
