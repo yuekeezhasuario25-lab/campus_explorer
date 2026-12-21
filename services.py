@@ -26,24 +26,39 @@ def get_users() -> list[dict[str]]:
     return normalize_users(api_client.fetch_users())
 
 
+def filter_by_name(users: list[dict[str]], search_text: str) -> list[dict[str]]:
+    """Returns users whose name contains search_text (case-insensitive).
+    If search_text is blank, returns all users unchanged (no name filtering applied)."""
+    query = search_text.strip().lower()
+    if not query:
+        return list(users)
+
+    return [
+        user for user in users
+        if query in str(user.get("name", "")).lower()
+    ]
+
+
+def filter_by_city(users: list[dict[str]], city: str) -> list[dict[str]]:
+    """Returns users whose city contains city (case-insensitive).
+    If city is blank, returns all users unchanged (no city filtering applied)."""
+    city_query = city.strip().lower()
+    if not city_query:
+        return list(users)
+
+    return [
+        user for user in users
+        if city_query in str(user.get("city", "")).lower()
+    ]
+
+
 def filter_users(
     users: list[dict[str]], search_text: str = "", city: str = ""
 ) -> list[dict[str]]:
-    query = search_text.strip().lower()
-    city_query = city.strip().lower()
-
-    if not query and not city_query:
-        return list(users)
-
-    filtered = []
-    for user in users:
-        name = str(user.get("name", "")).lower()
-        user_city = str(user.get("city", "")).lower()
-
-        matches_search = not query or query in name
-        matches_city = not city_query or city_query in user_city
-
-        if matches_search and matches_city:
-            filtered.append(user)
-
-    return filtered
+    """Applies name filtering and city filtering as two separate, independent
+    passes. When both search_text and city are provided, a user must satisfy
+    BOTH (crosscheck) to appear in the result — chaining the two filters
+    achieves this without merging their logic into one combined condition."""
+    by_name = filter_by_name(users, search_text)
+    by_city = filter_by_city(by_name, city)
+    return by_city

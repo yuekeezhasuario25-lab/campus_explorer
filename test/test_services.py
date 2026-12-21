@@ -4,7 +4,6 @@ from services import filter_users, get_users, normalize_users
 
 
 def load_fixture():
-    """Load the offline fictional sample users."""
     fixture_path = Path(__file__).parent / "fixtures" / "users.json"
     with open(fixture_path, "r", encoding="utf-8") as file:
         return json.load(file)
