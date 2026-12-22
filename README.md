@@ -15,18 +15,19 @@ and optionally exports the results to a JSON file.
 - Unit tested with `pytest`
 
 ## Project Structure
+
+```text
 campus_explorer/
 ├── main.py          # Entry point: menu loop, display, export
 ├── api_client.py    # Fetches raw user records from the API
 ├── services.py      # Normalizing + filtering (by name / by city / both)
-├── storage.py        # Saves results to a JSON file
+├── storage.py       # Saves results to a JSON file
 ├── requirements.txt
 └── README.md
-
+```
 
 ## Requirements
 - Python 3.10+ (uses `match`/structural typing features such as `list[dict] | None`)
-- Internet connection (to reach the JSONPlaceholder API)
 
 ## 1. Setting Up a Virtual Environment
 It's recommended to run this project inside a virtual environment so its
