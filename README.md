@@ -28,7 +28,6 @@ campus_explorer/
 
 ## Requirements
 - Python 3.10+ (uses `match`/structural typing features such as `list[dict] | None`)
-- Internet connection (to reach the JSONPlaceholder API)
 
 ## 1. Setting Up a Virtual Environment
 It's recommended to run this project inside a virtual environment so its
