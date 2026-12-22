@@ -102,7 +102,7 @@ python -m pytest -v
 |---|---|
 | `python -m pytest` | Run all tests (quiet summary) |
 | `python -m pytest -v` | Run all tests with verbose output |
-| `python -m pytest test_services.py` | Run only the tests in one file |
+| `python -m pytest test/test_services.py` | Run only the tests in one file |
 | `python -m pytest -k "city"` | Run only tests whose name contains "city" |
 | `python -m pytest --maxfail=1` | Stop after the first failing test |
 
